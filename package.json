@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "db:push": "echo \"No database in this version: skipping db:push (remove this step from the server deploy script)\""
   },
   "dependencies": {
     "@types/nodemailer": "^8.0.1",
