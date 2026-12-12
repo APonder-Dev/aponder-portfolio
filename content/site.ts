@@ -83,7 +83,7 @@ export const about = {
 export const journey = [
   { when: 'Now',        title: 'Looking for my first developer role', body: 'Open to junior, apprentice and internship roles. Still taking freelance builds.', tech: true },
   { when: 'Jul 2026',   title: 'Two AAS degrees · Southwestern Illinois College', body: 'Computer Information Systems: Software Development, and Cybersecurity & Networking.', tech: true },
-  { when: '2025 – 26',  title: 'Plugins for live Minecraft servers', body: 'Built gameplay, economy and moderation systems for DaylightSMP and Fallen Halo, and published AstraControl and NovaRelics as open source.', tech: true },
+  { when: '2025 – 26',  title: 'Plugins for live Minecraft servers', body: 'Built gameplay, economy and moderation systems for DaylightSMP and Fallen Halo, published NovaRelics as open source, and took on maintaining CrateReloaded.', tech: true },
   { when: '2024 – now', title: 'Security Officer · Allied Universal', body: 'Overnight shifts: patrols, incident response and detailed shift reports. Built software around it.' },
   { when: '2020 – 24',  title: 'Fulfillment Associate · Amazon, then Sam’s Club', body: 'High-volume order accuracy against productivity targets and tight deadlines.' },
   { when: '2016 – 21',  title: 'Customer Support Associate · Schnucks', body: 'My first job: teamwork, customer service and keeping operations running.' },
