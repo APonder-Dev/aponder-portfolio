@@ -1,126 +1,76 @@
-'use client'
+import Link from 'next/link'
+import { ArrowUpRight, Check } from 'lucide-react'
+import { guarantees, process, services } from '@/content/site'
+import SectionHead from './ui/SectionHead'
+import Reveal from './ui/Reveal'
+import SpotCard from './ui/SpotCard'
 
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import {
-  Puzzle, Wrench, RefreshCw, Layers, LayoutGrid,
-  TrendingUp, Terminal, Globe, Code2, Server, Database, Cpu, Shield,
-  ArrowRight,
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
-import { services as defaultServices, type Service } from '@/data/services'
-import type { ServiceItem } from '@/lib/content-types'
-
-const ICON_MAP: Record<string, LucideIcon> = {
-  puzzle:        Puzzle,
-  wrench:        Wrench,
-  'refresh-cw':  RefreshCw,
-  layers:        Layers,
-  layout:        LayoutGrid,
-  'trending-up': TrendingUp,
-  terminal:      Terminal,
-  globe:         Globe,
-  code:          Code2,
-  server:        Server,
-  database:      Database,
-  cpu:           Cpu,
-  shield:        Shield,
-}
-
-type ColorKey = 'blue' | 'orange' | 'cyan' | 'indigo' | 'purple' | 'emerald' | 'teal' | 'sky' | 'red' | 'green' | 'pink'
-
-const COLOR: Record<ColorKey, { ring: string; bg: string; icon: string; dot: string }> = {
-  blue:    { ring: 'border-blue-500/20    hover:border-blue-500/40',    bg: 'bg-blue-500/[0.07]',    icon: 'text-blue-400',    dot: 'bg-blue-400'    },
-  orange:  { ring: 'border-orange-500/20  hover:border-orange-500/40',  bg: 'bg-orange-500/[0.07]',  icon: 'text-orange-400',  dot: 'bg-orange-400'  },
-  cyan:    { ring: 'border-cyan-500/20    hover:border-cyan-500/40',    bg: 'bg-cyan-500/[0.07]',    icon: 'text-cyan-400',    dot: 'bg-cyan-400'    },
-  indigo:  { ring: 'border-indigo-500/20  hover:border-indigo-500/40',  bg: 'bg-indigo-500/[0.07]',  icon: 'text-indigo-400',  dot: 'bg-indigo-400'  },
-  purple:  { ring: 'border-purple-500/20  hover:border-purple-500/40',  bg: 'bg-purple-500/[0.07]',  icon: 'text-purple-400',  dot: 'bg-purple-400'  },
-  emerald: { ring: 'border-emerald-500/20 hover:border-emerald-500/40', bg: 'bg-emerald-500/[0.07]', icon: 'text-emerald-400', dot: 'bg-emerald-400' },
-  teal:    { ring: 'border-teal-500/20    hover:border-teal-500/40',    bg: 'bg-teal-500/[0.07]',    icon: 'text-teal-400',    dot: 'bg-teal-400'    },
-  sky:     { ring: 'border-sky-500/20     hover:border-sky-500/40',     bg: 'bg-sky-500/[0.07]',     icon: 'text-sky-400',     dot: 'bg-sky-400'     },
-  red:     { ring: 'border-red-500/20     hover:border-red-500/40',     bg: 'bg-red-500/[0.07]',     icon: 'text-red-400',     dot: 'bg-red-400'     },
-  green:   { ring: 'border-green-500/20   hover:border-green-500/40',   bg: 'bg-green-500/[0.07]',   icon: 'text-green-400',   dot: 'bg-green-400'   },
-  pink:    { ring: 'border-pink-500/20    hover:border-pink-500/40',    bg: 'bg-pink-500/[0.07]',    icon: 'text-pink-400',    dot: 'bg-pink-400'    },
-}
-
-const DEFAULT_COLOR = COLOR.blue
-
-function ServiceCard({ svc }: { svc: Service }) {
-  const Icon = ICON_MAP[svc.icon] ?? Puzzle
-  const c    = COLOR[svc.accentColor as ColorKey] ?? DEFAULT_COLOR
-
+export default function Services() {
   return (
-    <div
-      className={`
-        flex flex-col h-full rounded-xl border bg-white/[0.025] backdrop-blur-sm p-6
-        transition-all duration-300 hover:-translate-y-1 group
-        ${c.ring}
-      `}
-    >
-      <div className={`flex items-center justify-center w-10 h-10 rounded-xl ${c.bg} ${c.icon} mb-5 transition-transform duration-300 group-hover:scale-110`}>
-        <Icon size={19} />
-      </div>
+    <section id="services" className="relative py-28 sm:py-36 border-t border-line bg-bg-2">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-lime/40 to-transparent" />
+      <div className="container-x">
+        <SectionHead
+          eyebrow="Build with me"
+          title="Need something"
+          accent="built?"
+          aside={<>I take on freelance builds for server owners, creators and small businesses, with a clear quote up front and setup notes at the end.</>}
+        />
 
-      <h3 className="text-[14px] font-bold text-white mb-2 leading-snug">{svc.title}</h3>
-      <p className="text-[12px] text-slate-500 leading-relaxed mb-5 flex-1">{svc.description}</p>
-
-      <ul className="space-y-2 mb-5">
-        {svc.features.map(f => (
-          <li key={f} className="flex items-start gap-2">
-            <div className={`mt-[5px] w-1 h-1 rounded-full shrink-0 ${c.dot}`} />
-            <span className="text-[12px] text-slate-400">{f}</span>
-          </li>
-        ))}
-      </ul>
-
-      <button
-        onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-        className={`flex items-center gap-1.5 text-[12px] font-semibold transition-colors ${c.icon} hover:opacity-80`}
-      >
-        Get a Quote <ArrowRight size={12} />
-      </button>
-    </div>
-  )
-}
-
-const CARD_VARIANTS = {
-  hidden:  { opacity: 0, y: 22 },
-  visible: { opacity: 1, y: 0  },
-}
-
-export default function Services({ services: servicesProp }: { services?: ServiceItem[] }) {
-  const services = (servicesProp ?? defaultServices) as Service[]
-  const ref      = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, amount: 0.05 })
-
-  return (
-    <section id="services" className="relative py-20 bg-dark-900 overflow-hidden">
-      <div className="absolute inset-0 blueprint-grid opacity-40" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_20%_50%,rgba(59,130,246,0.04),transparent)]" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <div className="section-label justify-center mb-4">What I Build</div>
-          <h2 className="text-4xl sm:text-5xl font-black text-white mb-4">
-            Services &amp; <span className="gradient-text">specializations.</span>
-          </h2>
-          <p className="text-slate-400 text-[16px] max-w-lg mx-auto">
-            From a single utility plugin to a complete server ecosystem — scoped, built, and delivered clean.
-          </p>
+        <div className="grid gap-3 md:grid-cols-3">
+          {services.map((s, i) => (
+            <Reveal key={s.id} delay={i * 0.06}>
+              <SpotCard className="card group flex h-full flex-col p-7 transition-colors hover:border-lime/30">
+                <div className="flex items-baseline justify-between">
+                  <span className="font-mono text-[11px] text-ink-3">0{i + 1}</span>
+                  <span className="font-mono text-[12px] text-ink-3">
+                    {s.from === 'Quote' ? 'by quote' : <>from <span className="text-lime text-[15px] font-medium">{s.from}</span></>}
+                  </span>
+                </div>
+                <h3 className="mt-8 font-display text-[26px] font-bold leading-[1.05] tracking-tight">{s.title}</h3>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-ink-2">{s.body}</p>
+                <ul className="mt-6 space-y-2 border-t border-line pt-5">
+                  {s.points.map(p => (
+                    <li key={p} className="flex items-center gap-2.5 text-[13.5px] text-ink-2">
+                      <Check size={14} className="shrink-0 text-lime" /> {p}
+                    </li>
+                  ))}
+                </ul>
+              </SpotCard>
+            </Reveal>
+          ))}
         </div>
 
-        <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {services.map((svc, i) => (
-            <motion.div
-              key={svc.id}
-              variants={CARD_VARIANTS}
-              initial="hidden"
-              animate={isInView ? 'visible' : 'hidden'}
-              transition={{ duration: 0.45, delay: i * 0.07 }}
-            >
-              <ServiceCard svc={svc} />
-            </motion.div>
-          ))}
+        {/* Process */}
+        <div className="mt-24 grid gap-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <span className="eyebrow">How it works</span>
+            <h3 className="h-display mt-5 text-[40px] sm:text-[52px]">Four steps.<br /><span className="text-ink-3">No surprises.</span></h3>
+            <ul className="mt-8 space-y-3">
+              {guarantees.map(g => (
+                <li key={g} className="flex items-center gap-3 text-[15px] text-ink">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-lime text-bg"><Check size={14} strokeWidth={3} /></span>
+                  {g}
+                </li>
+              ))}
+            </ul>
+            <Link href="/#contact" className="btn-primary mt-10">Get a free quote <ArrowUpRight size={16} /></Link>
+          </Reveal>
+
+          <ol className="lg:col-span-8 relative grid gap-3 sm:grid-cols-2">
+            {process.map((p, i) => (
+              <Reveal as="li" key={p.n} delay={i * 0.07}>
+                <div className="card h-full p-7">
+                  <div className="flex items-center gap-3">
+                    <span className="h-display text-[56px] text-lime/90">{p.n}</span>
+                    <span className="h-px flex-1 bg-gradient-to-r from-lime/40 to-transparent" />
+                  </div>
+                  <h4 className="mt-3 font-display text-[24px] font-bold tracking-tight">{p.title}</h4>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{p.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

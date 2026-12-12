@@ -1,37 +1,17 @@
-import { db } from './db'
+/** Tiny in-memory fixed-window rate limiter (fine for a single Node process). */
+const hits = new Map<string, { count: number; reset: number }>()
 
-export function getIp(req: { headers: { get(key: string): string | null } }): string {
+export function getIp(req: Request): string {
   const fwd = req.headers.get('x-forwarded-for')
   if (fwd) return fwd.split(',')[0].trim()
   return req.headers.get('x-real-ip') ?? 'unknown'
 }
 
-export async function isRateLimited(
-  key:      string,
-  limit:    number,
-  windowMs: number
-): Promise<boolean> {
-  const now = new Date()
-  try {
-    const record = await db.rateLimit.findUnique({ where: { ip: key } })
-    if (!record || record.resetAt <= now) {
-      await db.rateLimit.upsert({
-        where:  { ip: key },
-        update: { count: 1, resetAt: new Date(Date.now() + windowMs) },
-        create: { ip: key, count: 1, resetAt: new Date(Date.now() + windowMs) },
-      })
-      return false
-    }
-    if (record.count >= limit) return true
-    await db.rateLimit.update({ where: { ip: key }, data: { count: { increment: 1 } } })
-    return false
-  } catch {
-    return false
-  }
-}
-
-export async function resetRateLimit(key: string): Promise<void> {
-  try {
-    await db.rateLimit.delete({ where: { ip: key } })
-  } catch { /* may not exist */ }
+export function isRateLimited(key: string, limit: number, windowMs: number): boolean {
+  const now = Date.now()
+  if (hits.size > 5000) for (const [k, v] of hits) if (v.reset <= now) hits.delete(k)
+  const rec = hits.get(key)
+  if (!rec || rec.reset <= now) { hits.set(key, { count: 1, reset: now + windowMs }); return false }
+  rec.count++
+  return rec.count > limit
 }

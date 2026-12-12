@@ -38,3 +38,6 @@ prisma/migrations/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private résumé files (contain phone number)
+/resume/
