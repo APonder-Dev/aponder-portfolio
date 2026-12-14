@@ -12,6 +12,8 @@ import path from 'node:path'
  *   draft: false
  *   ---
  *   Markdown body…
+ *
+ * draft: true posts show up (marked "Draft") in `npm run dev` only, never on the live site.
  */
 
 export type Post = {
@@ -22,6 +24,7 @@ export type Post = {
   tags: string[]
   body: string
   readMins: number
+  draft:    boolean
 }
 
 const DIR = path.join(process.cwd(), 'content', 'posts')
@@ -38,7 +41,8 @@ function parse(file: string): Post | null {
       if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^["']|["']$/g, '')
     }
   }
-  if (meta.draft === 'true') return null
+  const draft = meta.draft === 'true'
+  if (draft && process.env.NODE_ENV === 'production') return null
   const words = body.split(/\s+/).filter(Boolean).length
   return {
     slug:     file.replace(/\.md$/, ''),
@@ -48,6 +52,7 @@ function parse(file: string): Post | null {
     tags:     (meta.tags || '').split(',').map(t => t.trim()).filter(Boolean),
     body,
     readMins: Math.max(1, Math.round(words / 230)),
+    draft,
   }
 }
 

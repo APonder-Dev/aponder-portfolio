@@ -138,3 +138,15 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* Code samples on project pages: the card already frames the code */
+.code-sample pre { margin: 0; border: 0; border-radius: 0; font-size: 13.5px; line-height: 1.7; }
+
+/* Syntax colours (highlight.js classes), tuned to the site palette */
+.hljs-keyword, .hljs-built_in, .hljs-type { color: #b5f26b; }
+.hljs-string, .hljs-regexp { color: #f5c542; }
+.hljs-number, .hljs-literal { color: #ffb35c; }
+.hljs-title, .hljs-title.function_, .hljs-function .hljs-title { color: #7cc8ff; }
+.hljs-comment, .hljs-quote { color: #6b7a72; font-style: italic; }
+.hljs-meta, .hljs-attr, .hljs-variable, .hljs-params { color: #dfe8e2; }
+.hljs-class .hljs-title, .hljs-title.class_ { color: #3ee0a1; }

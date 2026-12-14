@@ -33,9 +33,10 @@ export default async function PostPage({ params }: Props) {
         <article className="mx-auto max-w-[760px]">
           <Link href="/blog" className="inline-flex items-center gap-2 font-mono text-[12px] text-ink-3 hover:text-ink"><ArrowLeft size={14} /> All posts</Link>
           <div className="mt-8 flex flex-wrap items-center gap-2 font-mono text-[12px] text-ink-3">
-            {post.date && <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</time>}
+            {post.date && <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>}
             <span className="text-ink-4">·</span>
             <span>{post.readMins} min read</span>
+            {post.draft && <span className="rounded-md border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 uppercase tracking-[0.14em] text-amber-300">Draft</span>}
             {post.tags.map(t => <span key={t} className="chip !py-0.5 !text-[10.5px]">{t}</span>)}
           </div>
           <h1 className="h-display mt-5 text-[44px] sm:text-[64px]">{post.title}</h1>
